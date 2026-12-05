@@ -1,0 +1,23 @@
+[
+  {
+    "url": "https://download-r2.pytorch.org/whl/cpu/torch-2.6.0%2Bcpu-cp312-cp312-win_amd64.whl",
+    "file": ".tools\\torch-2.6.0+cpu-cp312-cp312-win_amd64.whl",
+    "bytes": 206493444,
+    "sha256": "4027d982eb2781c93825ab9527f17fbbb12dbabf422298e4b954be60016f87d8",
+    "expected_sha256": null
+  },
+  {
+    "url": "https://huggingface.co/myshell-ai/OpenVoice/resolve/main/checkpoints/base_speakers/EN/checkpoint.pth",
+    "file": ".tools\\openvoice\\base.pth",
+    "bytes": 160467309,
+    "sha256": "1db1ae1a5c8ded049bd1536051489aefbfad4a5077c01c2257e9e88fa1bb8422",
+    "expected_sha256": "1db1ae1a5c8ded049bd1536051489aefbfad4a5077c01c2257e9e88fa1bb8422"
+  },
+  {
+    "url": "https://huggingface.co/myshell-ai/OpenVoiceV2/resolve/main/converter/checkpoint.pth",
+    "file": ".tools\\openvoice\\converter.pth",
+    "bytes": 131320490,
+    "sha256": "9652c27e92b6b2a91632590ac9962ef7ae2b712e5c5b7f4c34ec55ee2b37ab9e",
+    "expected_sha256": "9652c27e92b6b2a91632590ac9962ef7ae2b712e5c5b7f4c34ec55ee2b37ab9e"
+  }
+]

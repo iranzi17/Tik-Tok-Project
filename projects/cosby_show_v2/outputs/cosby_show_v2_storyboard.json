@@ -1,0 +1,150 @@
+{
+  "title": "The Cosby Show: Behind the Laughter",
+  "target_seconds": 33.63333333333333,
+  "scenes": [
+    {
+      "id": 1,
+      "start": 0.0,
+      "target_duration": 3.3,
+      "narration": "One sitcom changed American television.",
+      "visual_description": "Macro CRT television warming up in tungsten-lit room; physical camera move.",
+      "media_source": [
+        "crt_televisions_6955102.mp4"
+      ],
+      "generation_prompt": null,
+      "licensing_status": "Licensed; evidence in sources/asset_rights_manifest.json",
+      "transition": "Motivated straight cuts; opening 0.18s fade-in and closing 0.35s fade-out",
+      "sound_design": "User-approved personal AI voice; Cylinder Five by Chris Zabriskie, ducked beneath narration",
+      "caption_timing": {
+        "status": "generated audio sample counts",
+        "start": 0.0,
+        "end": 3.295374149659864
+      }
+    },
+    {
+      "id": 2,
+      "start": 3.3,
+      "target_duration": 9.866666666666667,
+      "narration": "From 1984 to 1992, The Cosby Show centered a prosperous Black family, leading ratings for five seasons.",
+      "visual_description": "Rainy Brooklyn brownstone street, pedestrians; licensed factual archive insert if cleared.",
+      "media_source": [
+        "projector_856593.mp4",
+        "crt_televisions_6955102.mp4",
+        "House used for the Cosby Show (48072660056).jpg"
+      ],
+      "generation_prompt": null,
+      "licensing_status": "Licensed; evidence in sources/asset_rights_manifest.json",
+      "transition": "Motivated straight cuts; opening 0.18s fade-in and closing 0.35s fade-out",
+      "sound_design": "User-approved personal AI voice; Cylinder Five by Chris Zabriskie, ducked beneath narration",
+      "caption_timing": {
+        "status": "generated audio sample counts",
+        "start": 3.295374149659864,
+        "end": 13.150385487528345
+      }
+    },
+    {
+      "id": 3,
+      "start": 13.166666666666666,
+      "target_duration": 2.933333333333333,
+      "narration": "Phylicia Rashad now directs Purpose.",
+      "visual_description": "Backstage theater moving shot with cleared authentic Rashad portrait.",
+      "media_source": [
+        "curtain_7946010.mp4",
+        "PhyliciaRashad-byPhilipRomano.jpg"
+      ],
+      "generation_prompt": null,
+      "licensing_status": "Licensed; evidence in sources/asset_rights_manifest.json",
+      "transition": "Motivated straight cuts; opening 0.18s fade-in and closing 0.35s fade-out",
+      "sound_design": "User-approved personal AI voice; Cylinder Five by Chris Zabriskie, ducked beneath narration",
+      "caption_timing": {
+        "status": "generated audio sample counts",
+        "start": 13.150385487528345,
+        "end": 16.10517006802721
+      }
+    },
+    {
+      "id": 4,
+      "start": 16.1,
+      "target_duration": 3.3666666666666667,
+      "narration": "Keshia Knight Pulliam starred in Wife Stalker.",
+      "visual_description": "Film-set corridor moving shot with cleared authentic Pulliam portrait.",
+      "media_source": [
+        "camera_10253357.mp4",
+        "Keshia Knight Pulliam.jpg"
+      ],
+      "generation_prompt": null,
+      "licensing_status": "Licensed; evidence in sources/asset_rights_manifest.json",
+      "transition": "Motivated straight cuts; opening 0.18s fade-in and closing 0.35s fade-out",
+      "sound_design": "User-approved personal AI voice; Cylinder Five by Chris Zabriskie, ducked beneath narration",
+      "caption_timing": {
+        "status": "generated audio sample counts",
+        "start": 16.10517006802721,
+        "end": 19.45469387755102
+      }
+    },
+    {
+      "id": 5,
+      "start": 19.466666666666665,
+      "target_duration": 5.066666666666666,
+      "narration": "Malcolm-Jamal Warner, Theo, died in July 2025.",
+      "visual_description": "Respectful authentic Warner portrait over moving theater background; no death recreation.",
+      "media_source": [
+        "theater_3975494.mp4",
+        "Malcolm-Jamal Warner.jpg"
+      ],
+      "generation_prompt": null,
+      "licensing_status": "Licensed; evidence in sources/asset_rights_manifest.json",
+      "transition": "Motivated straight cuts; opening 0.18s fade-in and closing 0.35s fade-out",
+      "sound_design": "User-approved personal AI voice; Cylinder Five by Chris Zabriskie, ducked beneath narration",
+      "caption_timing": {
+        "status": "generated audio sample counts",
+        "start": 19.45469387755102,
+        "end": 24.54766439909297
+      }
+    },
+    {
+      "id": 6,
+      "start": 24.533333333333335,
+      "target_duration": 5.6,
+      "narration": "Bill Cosby's sexual assault cases complicate the show's legacy.",
+      "visual_description": "Empty broadcast studio; no synthetic courtroom or allegation reenactment.",
+      "media_source": [
+        "projector_856593.mp4"
+      ],
+      "generation_prompt": null,
+      "licensing_status": "Licensed; evidence in sources/asset_rights_manifest.json",
+      "transition": "Motivated straight cuts; opening 0.18s fade-in and closing 0.35s fade-out",
+      "sound_design": "User-approved personal AI voice; Cylinder Five by Chris Zabriskie, ducked beneath narration",
+      "caption_timing": {
+        "status": "generated audio sample counts",
+        "start": 24.54766439909297,
+        "end": 30.12825396825397
+      }
+    },
+    {
+      "id": 7,
+      "start": 30.133333333333333,
+      "target_duration": 3.5,
+      "narration": "Behind the laughter, whose stories do we remember?",
+      "visual_description": "Dolly away from empty television room; image fades only at end.",
+      "media_source": [
+        "crt_televisions_6955102.mp4"
+      ],
+      "generation_prompt": null,
+      "licensing_status": "Licensed; evidence in sources/asset_rights_manifest.json",
+      "transition": "Motivated straight cuts; opening 0.18s fade-in and closing 0.35s fade-out",
+      "sound_design": "User-approved personal AI voice; Cylinder Five by Chris Zabriskie, ducked beneath narration",
+      "caption_timing": {
+        "status": "generated audio sample counts",
+        "start": 30.12825396825397,
+        "end": 33.619063
+      }
+    }
+  ],
+  "script_status": "Complete review cut rendered; voice sample approved by user",
+  "ratings_note": "1989\u201390 tied with Roseanne; sources differ; contemporary report supports tie",
+  "legal_context": "2018 conviction overturned in 2021 on procedural grounds; civil liability findings are separate. Full source notes accompany short narration.",
+  "synthetic_video": false,
+  "caption_timing_basis": "Actual generated phrase audio sample counts",
+  "shot_count": 9
+}

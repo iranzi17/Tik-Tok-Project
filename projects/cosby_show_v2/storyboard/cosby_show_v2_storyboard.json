@@ -1,0 +1,128 @@
+{
+  "title": "The Cosby Show: Behind the Laughter",
+  "target_seconds": 33.619063,
+  "scenes": [
+    {
+      "id": 1,
+      "start": 0.0,
+      "target_duration": 3.295374149659864,
+      "narration": "One sitcom changed American television.",
+      "visual_description": "Macro CRT television warming up in tungsten-lit room; physical camera move.",
+      "media_source": "pending cleared stock / original generated video; no assets acquired",
+      "generation_prompt": "Macro CRT television warming up in tungsten-lit room; physical camera move. Vertical 9:16, restrained documentary light, continuous natural motion, no celebrity likenesses, no text, no copyrighted TV imagery. Atmospheric recreation, not archive.",
+      "licensing_status": "pending",
+      "transition": "motivated straight cut; closing 0.4s fade",
+      "sound_design": "restrained licensed instrumental bed, duck under speech; no show theme",
+      "caption_timing": {
+        "status": "generated audio sample counts",
+        "start": 0.0,
+        "end": 3.295374149659864
+      }
+    },
+    {
+      "id": 2,
+      "start": 3.295374149659864,
+      "target_duration": 9.855011337868481,
+      "narration": "From 1984 to 1992, The Cosby Show centered a prosperous Black family, leading ratings for five seasons.",
+      "visual_description": "Rainy Brooklyn brownstone street, pedestrians; licensed factual archive insert if cleared.",
+      "media_source": "pending cleared stock / original generated video; no assets acquired",
+      "generation_prompt": "Rainy Brooklyn brownstone street, pedestrians; licensed factual archive insert if cleared. Vertical 9:16, restrained documentary light, continuous natural motion, no celebrity likenesses, no text, no copyrighted TV imagery. Atmospheric recreation, not archive.",
+      "licensing_status": "pending",
+      "transition": "motivated straight cut; closing 0.4s fade",
+      "sound_design": "restrained licensed instrumental bed, duck under speech; no show theme",
+      "caption_timing": {
+        "status": "generated audio sample counts",
+        "start": 3.295374149659864,
+        "end": 13.150385487528345
+      }
+    },
+    {
+      "id": 3,
+      "start": 13.150385487528345,
+      "target_duration": 2.954784580498865,
+      "narration": "Phylicia Rashad now directs Purpose.",
+      "visual_description": "Backstage theater moving shot with cleared authentic Rashad portrait.",
+      "media_source": "pending cleared stock / original generated video; no assets acquired",
+      "generation_prompt": "Backstage theater moving shot with cleared authentic Rashad portrait. Vertical 9:16, restrained documentary light, continuous natural motion, no celebrity likenesses, no text, no copyrighted TV imagery. Atmospheric recreation, not archive.",
+      "licensing_status": "pending",
+      "transition": "motivated straight cut; closing 0.4s fade",
+      "sound_design": "restrained licensed instrumental bed, duck under speech; no show theme",
+      "caption_timing": {
+        "status": "generated audio sample counts",
+        "start": 13.150385487528345,
+        "end": 16.10517006802721
+      }
+    },
+    {
+      "id": 4,
+      "start": 16.10517006802721,
+      "target_duration": 3.3495238095238093,
+      "narration": "Keshia Knight Pulliam starred in Wife Stalker.",
+      "visual_description": "Film-set corridor moving shot with cleared authentic Pulliam portrait.",
+      "media_source": "pending cleared stock / original generated video; no assets acquired",
+      "generation_prompt": "Film-set corridor moving shot with cleared authentic Pulliam portrait. Vertical 9:16, restrained documentary light, continuous natural motion, no celebrity likenesses, no text, no copyrighted TV imagery. Atmospheric recreation, not archive.",
+      "licensing_status": "pending",
+      "transition": "motivated straight cut; closing 0.4s fade",
+      "sound_design": "restrained licensed instrumental bed, duck under speech; no show theme",
+      "caption_timing": {
+        "status": "generated audio sample counts",
+        "start": 16.10517006802721,
+        "end": 19.45469387755102
+      }
+    },
+    {
+      "id": 5,
+      "start": 19.45469387755102,
+      "target_duration": 5.09297052154195,
+      "narration": "Malcolm-Jamal Warner, Theo, died in July 2025.",
+      "visual_description": "Respectful authentic Warner portrait over moving theater background; no death recreation.",
+      "media_source": "pending cleared stock / original generated video; no assets acquired",
+      "generation_prompt": "Respectful authentic Warner portrait over moving theater background; no death recreation. Vertical 9:16, restrained documentary light, continuous natural motion, no celebrity likenesses, no text, no copyrighted TV imagery. Atmospheric recreation, not archive.",
+      "licensing_status": "pending",
+      "transition": "motivated straight cut; closing 0.4s fade",
+      "sound_design": "restrained licensed instrumental bed, duck under speech; no show theme",
+      "caption_timing": {
+        "status": "generated audio sample counts",
+        "start": 19.45469387755102,
+        "end": 24.54766439909297
+      }
+    },
+    {
+      "id": 6,
+      "start": 24.54766439909297,
+      "target_duration": 5.580589569160999,
+      "narration": "Bill Cosby's sexual assault cases complicate the show's legacy.",
+      "visual_description": "Empty broadcast studio; no synthetic courtroom or allegation reenactment.",
+      "media_source": "pending cleared stock / original generated video; no assets acquired",
+      "generation_prompt": "Empty broadcast studio; no synthetic courtroom or allegation reenactment. Vertical 9:16, restrained documentary light, continuous natural motion, no celebrity likenesses, no text, no copyrighted TV imagery. Atmospheric recreation, not archive.",
+      "licensing_status": "pending",
+      "transition": "motivated straight cut; closing 0.4s fade",
+      "sound_design": "restrained licensed instrumental bed, duck under speech; no show theme",
+      "caption_timing": {
+        "status": "generated audio sample counts",
+        "start": 24.54766439909297,
+        "end": 30.12825396825397
+      }
+    },
+    {
+      "id": 7,
+      "start": 30.12825396825397,
+      "target_duration": 3.4908090317460285,
+      "narration": "Behind the laughter, whose stories do we remember?",
+      "visual_description": "Dolly away from empty television room; image fades only at end.",
+      "media_source": "pending cleared stock / original generated video; no assets acquired",
+      "generation_prompt": "Dolly away from empty television room; image fades only at end. Vertical 9:16, restrained documentary light, continuous natural motion, no celebrity likenesses, no text, no copyrighted TV imagery. Atmospheric recreation, not archive.",
+      "licensing_status": "pending",
+      "transition": "motivated straight cut; closing 0.4s fade",
+      "sound_design": "restrained licensed instrumental bed, duck under speech; no show theme",
+      "caption_timing": {
+        "status": "generated audio sample counts",
+        "start": 30.12825396825397,
+        "end": 33.619063
+      }
+    }
+  ],
+  "script_status": "Synthesized with approved personal voice; full narration listening review pending",
+  "ratings_note": "1989\u201390 tied with Roseanne; sources differ; contemporary report supports tie",
+  "legal_context": "2018 conviction overturned in 2021 on procedural grounds; civil liability findings are separate. Full source notes accompany short narration."
+}

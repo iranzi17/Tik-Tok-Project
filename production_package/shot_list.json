@@ -1,0 +1,85 @@
+{
+  "title": "The Cosby Show — Behind the Laughter",
+  "target_seconds": 34,
+  "aspect_ratio": "9:16",
+  "footage_must_be_moving": true,
+  "scenes": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 3.5,
+      "beat": "Hook",
+      "narration": "How did one sitcom dominate American television?",
+      "visual": "Cinematic macro shot of a vintage 1980s cathode-ray television switching on in a dim living room; visible moving light and camera dolly. No show clips on television.",
+      "asset_type": "AI video (generic re-enactment)",
+      "onscreen": "ONE SITCOM RULED TV",
+      "sound": "Electric click and warm analog television hum."
+    },
+    {
+      "id": 2,
+      "start": 3.5,
+      "end": 8.2,
+      "beat": "Historical context",
+      "narration": "From 1984, The Cosby Show turned the Huxtables into household names",
+      "visual": "Elegant right-to-left tracking shot along a 1980s-inspired Brooklyn brownstone exterior, with rain reflections and street life. Not portrayed as actual series footage. Optional licensed authentic photo as short editorial insert, only if rights verified.",
+      "asset_type": "AI video + conditional licensed archive",
+      "onscreen": "THE COSBY SHOW • 1984",
+      "sound": "Music begins: restrained cinematic pulse."
+    },
+    {
+      "id": 3,
+      "start": 8.2,
+      "end": 12.8,
+      "beat": "Scale",
+      "narration": "and topped the ratings for five straight seasons.",
+      "visual": "Moving television broadcast control-room re-creation with anonymous technicians, late-1980s aesthetic; real physical movement, no logos.",
+      "asset_type": "AI video (re-creation)",
+      "onscreen": "#1 FOR FIVE SEASONS",
+      "sound": "Subtle riser, then restrained impact."
+    },
+    {
+      "id": 4,
+      "start": 12.8,
+      "end": 17.8,
+      "beat": "Phylicia Rashad update",
+      "narration": "Today, Phylicia Rashad is directing major theater productions.",
+      "visual": "Fluid backstage theater dolly shot: lights, stage curtains, performers in soft focus. Insert a licensed portrait with clear provenance as lower-third only. Do not AI-animate her into a fabricated event.",
+      "asset_type": "AI/stock moving footage + licensed factual portrait",
+      "onscreen": "PHYLICIA RASHAD • DIRECTOR",
+      "sound": "Orchestral lift, dialogue remains clear."
+    },
+    {
+      "id": 5,
+      "start": 17.8,
+      "end": 22.2,
+      "beat": "Keshia update",
+      "narration": "Keshia Knight Pulliam continues working in entertainment.",
+      "visual": "Moving movie-set corridor / production studio b-roll with practical motion; photo of Pulliam on one side only if cropped/attributed under CC BY 2.0.",
+      "asset_type": "Licensed stock or AI video + attributed CC photo",
+      "onscreen": "KESHIA KNIGHT PULLIAM",
+      "sound": "Maintain pulse, no exaggerated effect."
+    },
+    {
+      "id": 6,
+      "start": 22.2,
+      "end": 27.6,
+      "beat": "Malcolm tribute",
+      "narration": "Tragically, Malcolm-Jamal Warner, who played Theo, died in July 2025.",
+      "visual": "Respectful authentic 2007 actor portrait over genuinely moving dark theatrical environment, brief slow camera drift. Avoid AI-generating his likeness or reenacting his death. Seek approval for CC BY-SA usage obligations before production.",
+      "asset_type": "Licensed portrait + real motion b-roll",
+      "onscreen": "MALCOLM-JAMAL WARNER • 1970–2025",
+      "sound": "Music softens, short pause."
+    },
+    {
+      "id": 7,
+      "start": 27.6,
+      "end": 34,
+      "beat": "Nuanced ending",
+      "narration": "And controversy around Bill Cosby has transformed how many people view the show's legacy. This is the story behind the laughter.",
+      "visual": "Wide filmic push-in toward a dimly lit empty vintage television set, gradually fading to black. Do not display faked show footage.",
+      "asset_type": "AI video (re-creation)",
+      "onscreen": "THE LEGACY IS COMPLICATED",
+      "sound": "Low cinematic resolve, short tail."
+    }
+  ]
+}

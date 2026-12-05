@@ -1,0 +1,66 @@
+[
+  {
+    "url": "https://interviews.televisionacademy.com/shows/cosby-show-the",
+    "publisher": "Television Academy / Museum of Broadcast Communications",
+    "publication_date": "1997",
+    "checked_claim": "Broadcast 1984\u20131992; affluent Black family representation and influence",
+    "verification_status": "verified; ratings summary conflicts with contemporary 1990 tie, so use contemporary source",
+    "checked_on": "2026-10-25"
+  },
+  {
+    "url": "https://www.latimes.com/archives/la-xpm-1990-04-17-ca-1470-story.html",
+    "publisher": "Los Angeles Times",
+    "publication_date": "1990-04-17",
+    "checked_claim": "Five consecutive number-one seasons through 1989\u201390, final season tied with Roseanne",
+    "verification_status": "verified",
+    "checked_on": "2026-10-25"
+  },
+  {
+    "url": "https://www.geffenplayhouse.org/press-releases/",
+    "publisher": "Geffen Playhouse",
+    "publication_date": "2026-10-20",
+    "checked_claim": "Rehearsals for Purpose directed by Phylicia Rashad; November 11\u2013December 20 run",
+    "verification_status": "verified together with production and director pages",
+    "checked_on": "2026-10-25"
+  },
+  {
+    "url": "https://www.geffenplayhouse.org/people/phylicia-rashad/",
+    "publisher": "Geffen Playhouse",
+    "publication_date": null,
+    "checked_claim": "Rashad directs Purpose in 2026",
+    "verification_status": "verified; page publication date absent",
+    "checked_on": "2026-10-25"
+  },
+  {
+    "url": "https://www.mylifetime.com/movies/wife-stalker",
+    "publisher": "Lifetime",
+    "publication_date": null,
+    "checked_claim": "Keshia Knight Pulliam stars in Wife Stalker (2025)",
+    "verification_status": "verified; 2025 is film year, not asserted page publication date",
+    "checked_on": "2026-10-25"
+  },
+  {
+    "url": "https://apnews.com/article/330d6643dcb2cd038a3fe5a9cc8abb70",
+    "publisher": "Associated Press",
+    "publication_date": "2025-07-21",
+    "checked_claim": "Warner played Theo and died July 20, 2025",
+    "verification_status": "verified",
+    "checked_on": "2026-10-25"
+  },
+  {
+    "url": "https://apnews.com/article/83b384df93fd9bf862b553b19b5aa4f9",
+    "publisher": "Associated Press",
+    "publication_date": "2026-03-23",
+    "checked_claim": "Civil jury found Cosby liable; earlier criminal conviction overturned",
+    "verification_status": "verified; civil liability differs from criminal conviction",
+    "checked_on": "2026-10-25"
+  },
+  {
+    "url": "https://www.ap.org/news-highlights/best-of-the-week/2021/ap-breaks-news-of-cosby-conviction-reversal-and-release/",
+    "publisher": "Associated Press",
+    "publication_date": "2021",
+    "checked_claim": "Criminal conviction overturned June 30, 2021",
+    "verification_status": "verified",
+    "checked_on": "2026-10-25"
+  }
+]

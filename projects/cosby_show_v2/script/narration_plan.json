@@ -1,0 +1,61 @@
+{
+  "reference": "assets/voice_samples/personal/cloning_reference.wav",
+  "speed": 0.85,
+  "chunks": [
+    {
+      "scene": 1,
+      "caption": "One sitcom changed American television.",
+      "spoken": "One sitcom changed American television."
+    },
+    {
+      "scene": 2,
+      "caption": "From 1984 to 1992,",
+      "spoken": "From nineteen eighty four to nineteen ninety two,"
+    },
+    {
+      "scene": 2,
+      "caption": "The Cosby Show centered a prosperous Black family,",
+      "spoken": "The Cosby Show centered a prosperous Black family,"
+    },
+    {
+      "scene": 2,
+      "caption": "leading ratings for five seasons.",
+      "spoken": "leading ratings for five seasons."
+    },
+    {
+      "scene": 3,
+      "caption": "Phylicia Rashad now directs Purpose.",
+      "spoken": "Phylicia Rashad now directs Purpose."
+    },
+    {
+      "scene": 4,
+      "caption": "Keshia Knight Pulliam starred in Wife Stalker.",
+      "spoken": "Keshia Knight Pulliam starred in Wife Stalker."
+    },
+    {
+      "scene": 5,
+      "caption": "Malcolm-Jamal Warner, Theo,",
+      "spoken": "Malcolm Jamal Warner, Theo,"
+    },
+    {
+      "scene": 5,
+      "caption": "died in July 2025.",
+      "spoken": "died in July twenty twenty five."
+    },
+    {
+      "scene": 6,
+      "caption": "Bill Cosby's sexual assault cases",
+      "spoken": "Bill Cosby's sexual assault cases"
+    },
+    {
+      "scene": 6,
+      "caption": "complicate the show's legacy.",
+      "spoken": "complicate the show's legacy."
+    },
+    {
+      "scene": 7,
+      "caption": "Behind the laughter, whose stories do we remember?",
+      "spoken": "Behind the laughter, whose stories do we remember?"
+    }
+  ]
+}

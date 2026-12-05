@@ -1,0 +1,19 @@
+{
+  "checked_on": "2026-10-25",
+  "python": "3.12.9",
+  "git": "2.51.0.windows.1",
+  "gpu": "Intel UHD integrated graphics",
+  "ram_bytes": 8301043712,
+  "ffmpeg_initial": "not in PATH; static-ffmpeg local download initiated",
+  "provider_credentials_detected": false,
+  "voice_reference_present": false,
+  "package": "Cosby_Show_V2_Production_Pack.zip: narration, SRT draft, brief, CSV/JSON shot plans only",
+  "paid_cost_usd": 0,
+  "limitations": [
+    "No CUDA GPU detected",
+    "8 GB system RAM; large speech/video models not benchmarked",
+    "No production media supplied"
+  ],
+  "ffmpeg_final": "imageio-ffmpeg 7.1 encoder; Gyan ffprobe 9.0.2 downloaded and CRC checked",
+  "free_disk_bytes_at_audit": 18750189568
+}

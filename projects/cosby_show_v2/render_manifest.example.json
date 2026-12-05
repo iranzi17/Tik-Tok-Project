@@ -1,0 +1,83 @@
+{
+  "narration": "audio/approved_narration.wav",
+  "caption_timing_basis": "manually_reviewed_audio",
+  "captions": [
+    {
+      "start": 0.1,
+      "end": 2.3,
+      "text": "Replace with actual aligned phrase."
+    }
+  ],
+  "music": null,
+  "scenes": [
+    {
+      "duration": 2.4,
+      "asset": {
+        "path": "generated_media/scene_1.mp4",
+        "rights_status": "pending",
+        "source_url": "",
+        "license": ""
+      }
+    },
+    {
+      "duration": 8.1,
+      "asset": {
+        "path": "generated_media/scene_2.mp4",
+        "rights_status": "pending",
+        "source_url": "",
+        "license": ""
+      }
+    },
+    {
+      "duration": 3.1,
+      "asset": {
+        "path": "generated_media/scene_3.mp4",
+        "rights_status": "pending",
+        "source_url": "",
+        "license": ""
+      }
+    },
+    {
+      "duration": 3.5,
+      "asset": {
+        "path": "generated_media/scene_4.mp4",
+        "rights_status": "pending",
+        "source_url": "",
+        "license": ""
+      }
+    },
+    {
+      "duration": 4.2,
+      "asset": {
+        "path": "generated_media/scene_5.mp4",
+        "rights_status": "pending",
+        "source_url": "",
+        "license": ""
+      }
+    },
+    {
+      "duration": 5,
+      "asset": {
+        "path": "generated_media/scene_6.mp4",
+        "rights_status": "pending",
+        "source_url": "",
+        "license": ""
+      }
+    },
+    {
+      "duration": 4.7,
+      "asset": {
+        "path": "generated_media/scene_7.mp4",
+        "rights_status": "pending",
+        "source_url": "",
+        "license": ""
+      }
+    }
+  ],
+  "narration_rights": {
+    "rights_status": "pending",
+    "source_url": "",
+    "license": "",
+    "voice_kind": "licensed_synthetic_or_authorized_personal"
+  }
+}

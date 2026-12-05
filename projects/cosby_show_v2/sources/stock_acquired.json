@@ -1,0 +1,35 @@
+[
+  {
+    "path": "assets\\licensed\\theater_3975494.mp4",
+    "download_url": "https://videos.pexels.com/video-files/3975494/3975494-hd_1920_1080_24fps.mp4",
+    "source_url": "https://www.pexels.com/video/theater-timelapse-video-light-setup-3975494/",
+    "author": "Michael Scott",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "type": "contemporary moving stock; not archival",
+    "sha256": "498e0d9460d0ee956afab1c8413616f7ecf55c5d03cf16b65639d4fcb11ba81c",
+    "bytes": 24790121
+  },
+  {
+    "path": "assets\\licensed\\brooklyn_3863735.mp4",
+    "download_url": "https://videos.pexels.com/video-files/3863735/3863735-hd_1920_1080_30fps.mp4",
+    "source_url": "https://www.pexels.com/video/panning-shot-of-a-street-in-brooklyn-3863735/",
+    "author": "CityXcape",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "type": "contemporary moving stock; not archival",
+    "sha256": "e73b5e7257be98656b536995f396b83b939d328f77f75286cec8505236b6ec04",
+    "bytes": 9155647
+  },
+  {
+    "path": "assets\\licensed\\projector_856593.mp4",
+    "download_url": "https://videos.pexels.com/video-files/856593/856593-uhd_3840_2160_24fps.mp4",
+    "source_url": "https://www.pexels.com/video/mechanism-of-a-projector-856593/",
+    "author": "Pixabay",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "type": "contemporary moving stock; not archival",
+    "sha256": "aab5a52acc6f61143a7a9a4d481a3530b85a24073c63acf32bc6f54d46479a59",
+    "bytes": 55360937
+  }
+]

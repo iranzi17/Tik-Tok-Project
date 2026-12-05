@@ -1,0 +1,44 @@
+[
+  {
+    "path": "assets\\licensed\\Keshia Knight Pulliam.jpg",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Keshia_Knight_Pulliam.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Keshia_Knight_Pulliam.jpg",
+    "author": "Paula  R. Lively from Zanesville",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "type": "authentic photograph",
+    "changes": "none; complete photo displayed as a resized inset",
+    "attribution_required": true,
+    "bytes": 719153,
+    "sha256": "289d882ee9e898baa0f90e201893ae5c41d6b18009cbfdf7d0b803edbcb5521b",
+    "download_status": "success"
+  },
+  {
+    "path": "assets\\licensed\\Malcolm-Jamal Warner.jpg",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Malcolm-Jamal_Warner.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Malcolm-Jamal_Warner.jpg",
+    "author": "Sean Coon from Greensboro, USA",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "type": "authentic photograph",
+    "changes": "none; complete photo displayed as a resized inset",
+    "attribution_required": true,
+    "bytes": 509241,
+    "sha256": "0b97c56aaa6e3d11f108b5bce694f561c829f5471f29007d4f6886f64c5c9b61",
+    "download_status": "success"
+  },
+  {
+    "path": "assets\\licensed\\PhyliciaRashad-byPhilipRomano.jpg",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/PhyliciaRashad-byPhilipRomano.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:PhyliciaRashad-byPhilipRomano.jpg",
+    "author": "Wiki-nPhoenix",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "type": "authentic photograph",
+    "changes": "none; complete photo displayed as a resized inset",
+    "attribution_required": true,
+    "bytes": 13228245,
+    "sha256": "4151f2ba9f78975e760b2474bc35631e7a759998d152bdbce073e211816e66e5",
+    "download_status": "success"
+  }
+]
