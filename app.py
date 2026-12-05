@@ -3,6 +3,7 @@ from pathlib import Path
 
 import streamlit as st
 
+from src.episodes.dashboard import project_selector
 from src.rendering.editorial import render_editorial
 from src.rendering.pipeline import render
 from src.voice.enrollment import enroll
@@ -19,6 +20,9 @@ def set_status(status: str, topic: str) -> None:
 
 
 st.set_page_config(page_title="Documentary Studio", layout="centered")
+if project_selector(ROOT):
+    st.stop()
+
 st.title("Documentary Studio")
 if (PROJECT / "outputs/cosby_show_v2_final.mp4").exists():
     st.info(

@@ -30,3 +30,6 @@ projects/*/audio/
 projects/*/outputs/editorial_build/
 projects/*/outputs/smoke/
 docs/created_files.json
+
+# Private mini-drama scripts, recordings, references and renders
+projects/mini_dramas/

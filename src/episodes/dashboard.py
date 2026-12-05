@@ -1,0 +1,167 @@
+"""Streamlit extension; the original documentary page remains the default."""
+import subprocess
+from pathlib import Path
+
+import streamlit as st
+
+from src.episodes import core
+
+
+def project_selector(root: Path) -> bool:
+    folder = root / "projects" / "mini_dramas"
+    episodes = sorted(p for p in folder.glob("*/state.json"))
+    options = ["Cosby documentary", "New Episode"] + [p.parent.name for p in episodes]
+    pending = st.session_state.pop("episode_pending", None)
+    if pending in options:
+        st.session_state["studio_project"] = pending
+    choice = st.sidebar.selectbox("Project", options, key="studio_project")
+    if choice == options[0]:
+        return False
+    st.title("Kinyarwanda Mini-Drama Studio")
+    st.caption("Original fictional stories • manual posting only • no paid providers enabled")
+    if choice == "New Episode":
+        trends = []
+        csv_file = st.file_uploader("Google Sheets trend CSV (optional)", type=["csv"])
+        if csv_file:
+            try:
+                trends = core.read_trends(csv_file.getvalue())
+            except (ValueError, UnicodeError) as error:
+                st.error(str(error))
+                return True
+        trend = None
+        if trends:
+            index = st.selectbox("Select trend", range(len(trends)), format_func=lambda i: trends[i]["topic"])
+            trend = trends[index]
+            st.json(trend)
+        with st.form("new_episode"):
+            title = st.text_input("Episode title", "Where did the water go?")
+            brief = st.text_area("Fictional premise / pasted brief", trend["topic"] if trend else core.PILOT)
+            if st.form_submit_button("Generate episode draft"):
+                if not title.strip() or not brief.strip():
+                    st.error("Enter a title and premise")
+                else:
+                    created = core.create(folder, title.strip(), brief.strip(), trend)
+                    st.session_state["episode_pending"] = created.name
+                    st.rerun()
+        st.info("The offline generator includes a curated flood pilot. Other premises open editable templates; "
+                "general AI script generation is not enabled.")
+        return True
+    episode(folder / choice)
+    return True
+
+
+def episode(folder):
+    state = core.load(folder)
+    key = folder.name
+    st.header(state["title"])
+    st.caption(str(folder))
+    if state["trend_evidence"]:
+        with st.expander("Trend evidence (not fictional facts)"):
+            st.json(state["trend_evidence"])
+    with st.form(key + "_script"):
+        hooks = [st.text_input(f"Opening hook {i+1}", value) for i, value in enumerate(state["hooks"])]
+        lines = []
+        for line in state["dialogue"]:
+            speaker = line["speaker"]
+            st.markdown(f"**{state['characters'][speaker]['name']} ({speaker})**")
+            lines.append({"speaker": speaker, "rw": st.text_area("Kinyarwanda", line["rw"], key=key+speaker+"rw"),
+                          "en": st.text_area("English subtitle", line["en"], key=key+speaker+"en"),
+                          "emotion": st.text_input("Emotion", line["emotion"], key=key+speaker+"emotion")})
+        caption = st.text_area("TikTok caption", state["caption"])
+        keywords = st.text_input("Keywords", state["keywords"])
+        if st.form_submit_button("Save script and caption"):
+            state.update(hooks=hooks, dialogue=lines, caption=caption, keywords=keywords)
+            core.save(folder, state)
+            st.success("Saved; previous approval is checked against current content.")
+    with st.expander("Recurring character profiles and shot list"):
+        st.json(state["characters"])
+        st.json(state["shots"])
+        st.caption("Import cleared face references for each character. Identity and wardrobe consistency "
+                   "must be checked by a human; no live character generator is configured.")
+    with st.form(key + "_settings"):
+        dry = st.checkbox("Dry run (silent technical placeholders; not for posting)", state["dry_run"])
+        cap = st.number_input("Spending cap (USD)", min_value=0.0, value=float(state["spending_cap_usd"]))
+        if st.form_submit_button("Save settings"):
+            state.update(dry_run=dry, spending_cap_usd=cap)
+            core.save(folder, state)
+    st.caption("Provider: local FFmpeg/imports • estimated and actual external spend: $0.00 • paid calls disabled")
+    with st.expander("Import cleared audio, face references, performance and footage", expanded=not state["dry_run"]):
+        role = st.selectbox("Asset role", ["audio_a", "audio_b", "video_a", "video_reaction", "video_b",
+                                          "face_A", "face_B", "performance_A", "performance_B"], key=key+"role")
+        file = st.file_uploader("Local file", type=["wav", "mp3", "m4a", "mp4", "mov", "png", "jpg", "jpeg"],
+                                key=key+"file"+role)
+        source = st.text_input("Source / creator / reference link", key=key+"source"+role)
+        rights = st.text_input("Usage rights and license", key=key+"rights"+role)
+        ai = st.checkbox("AI-generated or modified", key=key+"ai"+role)
+        clearance = st.checkbox("I have permission for this use", key=key+"clear"+role)
+        if st.button("Save asset", disabled=file is None, key=key+"save"+role):
+            try:
+                core.import_asset(folder, state, role, file.name, file.getvalue(), source, rights, ai, clearance)
+                st.success("Local asset saved. Review current output after changes.")
+            except (ValueError, RuntimeError, OSError) as error:
+                st.error(str(error))
+        for asset_role, asset in state["assets"].items():
+            st.caption(asset_role + " • " + asset["rights"])
+    with st.expander("Subtitle timing (seconds relative to each line)"):
+        with st.form(key+"_timing"):
+            overrides = {}
+            for shot in ("a", "b"):
+                previous = state["subtitle_overrides"].get(shot, {})
+                imported = state["assets"].get("audio_"+shot)
+                default = 7.0
+                if imported and not state["dry_run"]:
+                    try:
+                        default = core.duration(folder / imported["path"], "audio")
+                    except (ValueError, RuntimeError, OSError):
+                        st.warning("Could not measure audio for shot " + shot)
+                use_actual = st.checkbox("Use full audio duration for " + shot, not previous, key=key+shot+"actual")
+                start = st.number_input("Start " + shot, min_value=0.0, value=float(previous.get("start", 0)))
+                end = st.number_input("End " + shot, min_value=0.0, value=float(previous.get("end", default)))
+                if not use_actual:
+                    overrides[shot] = {"start": start, "end": end}
+            if st.form_submit_button("Save timing"):
+                state["subtitle_overrides"] = overrides
+                core.save(folder, state)
+    st.subheader("Shot jobs")
+    for shot in core.SHOTS:
+        st.write(shot, state["jobs"].get(shot, {}).get("status", "pending"))
+        if st.button("Retry " + shot, key=key+"retry"+shot):
+            try:
+                with st.spinner("Processing only this shot"):
+                    core.render_shot(folder, state, shot, force=True)
+                st.rerun()
+            except (ValueError, RuntimeError, OSError, KeyError) as error:
+                st.error(str(error))
+    if st.button("Export episode draft", key=key+"export"):
+        try:
+            with st.spinner("Assembling three shots"):
+                core.assemble(folder, state)
+            st.rerun()
+        except (ValueError, RuntimeError, OSError, KeyError, subprocess.CalledProcessError) as error:
+            st.error(str(error))
+    rendered = state.get("rendered")
+    if rendered:
+        final = folder / rendered["path"]
+        try:
+            current = core.fingerprint(folder, state) == rendered["fingerprint"] and final.is_file()
+        except OSError:
+            current = False
+        if not current:
+            st.warning("Export is stale. Re-export before review.")
+        else:
+            st.video(str(final))
+            for name in (final.name, "english.srt", "caption.txt", "credits.json"):
+                path = final.parent / name
+                st.download_button("Download " + name, path.read_bytes(), name, key=key+name)
+            st.warning("Dry run — no real dialogue or lip-sync" if state["dry_run"] else
+                       "Imported footage — lip-sync and pronunciation require human review")
+            reviewed = st.checkbox("I reviewed picture, audio, subtitles, rights and (for real footage) lip-sync",
+                                   key=key+"review"+rendered["fingerprint"])
+            if st.button("Record review approval", disabled=not reviewed, key=key+"approval"):
+                try:
+                    core.approve(folder, state, reviewed)
+                    st.rerun()
+                except (OSError, ValueError) as error:
+                    st.error(str(error))
+    st.write("Approval current:", core.approved(folder, state))
+    st.json(state["jobs"])
