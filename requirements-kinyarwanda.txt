@@ -1,0 +1,6 @@
+# Install into .venv-kinyarwanda only, after CPU torch/torchaudio 2.7.1.
+numpy==2.2.6
+scipy==1.15.3
+typed-argument-parser==1.10.1
+soundfile==0.13.1
+psutil==7.0.0

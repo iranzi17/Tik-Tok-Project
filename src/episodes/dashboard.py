@@ -5,6 +5,7 @@ from pathlib import Path
 import streamlit as st
 
 from src.episodes import core
+from src.episodes.native_tts import KinyaFlexTTS
 
 
 def project_selector(root: Path) -> bool:
@@ -85,6 +86,35 @@ def episode(folder):
             state.update(dry_run=dry, spending_cap_usd=cap)
             core.save(folder, state)
     st.caption("Provider: local FFmpeg/imports • estimated and actual external spend: $0.00 • paid calls disabled")
+    with st.expander("Native Kinyarwanda speech (local evaluation)"):
+        engine = KinyaFlexTTS(Path(__file__).resolve().parents[2])
+        st.caption("Kinya-Flex • C4IR Rwanda and KiNLP • CC BY 4.0. "
+                   "Generated speech requires listening review. Emotion labels do not directly control this model.")
+        st.warning("Evaluation only: the current Aline samples failed pronunciation/tone review. "
+                   "Use native-speaker recordings for production until a voice passes review.")
+        st.info("Native-speaker recordings remain available through Import cleared audio below.")
+        speaker = st.selectbox("Character for speech sample", ["A", "B"],
+                               format_func=lambda s: state["characters"][s]["name"], key=key+"tts_character")
+        voices = [0, 1] if speaker == "A" else [2]
+        voice = st.selectbox("Voice", voices, format_func=lambda s: ["Female 1", "Female 2", "Male"][s],
+                             key=key+speaker+"tts_voice")
+        if not engine.available():
+            st.caption("The isolated local engine is not installed yet.")
+        if st.button("Generate local speech sample", disabled=not engine.available(), key=key+"tts_generate"):
+            try:
+                line = next(line for line in state["dialogue"] if line["speaker"] == speaker)
+                character = dict(state["characters"][speaker], tts_speaker_id=voice)
+                destination = folder / "assets" / f"kinya-flex-{speaker}-voice{voice}.wav"
+                with st.spinner("Generating on this computer; no API charges"):
+                    engine.synthesize(line, character, destination)
+                st.session_state[key+"tts_preview"] = str(destination)
+            except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as error:
+                st.error(str(error))
+        preview = st.session_state.get(key+"tts_preview")
+        if preview and Path(preview).is_file():
+            st.audio(preview)
+            st.caption("Evaluation sample only. Listen before importing it as episode audio; "
+                       "this does not create or verify lip-sync.")
     with st.expander("Import cleared audio, face references, performance and footage", expanded=not state["dry_run"]):
         role = st.selectbox("Asset role", ["audio_a", "audio_b", "video_a", "video_reaction", "video_b",
                                           "face_A", "face_B", "performance_A", "performance_B"], key=key+"role")
@@ -102,26 +132,25 @@ def episode(folder):
                 st.error(str(error))
         for asset_role, asset in state["assets"].items():
             st.caption(asset_role + " • " + asset["rights"])
-    with st.expander("Subtitle timing (seconds relative to each line)"):
-        with st.form(key+"_timing"):
-            overrides = {}
-            for shot in ("a", "b"):
-                previous = state["subtitle_overrides"].get(shot, {})
-                imported = state["assets"].get("audio_"+shot)
-                default = 7.0
-                if imported and not state["dry_run"]:
-                    try:
-                        default = core.duration(folder / imported["path"], "audio")
-                    except (ValueError, RuntimeError, OSError):
-                        st.warning("Could not measure audio for shot " + shot)
-                use_actual = st.checkbox("Use full audio duration for " + shot, not previous, key=key+shot+"actual")
-                start = st.number_input("Start " + shot, min_value=0.0, value=float(previous.get("start", 0)))
-                end = st.number_input("End " + shot, min_value=0.0, value=float(previous.get("end", default)))
-                if not use_actual:
-                    overrides[shot] = {"start": start, "end": end}
-            if st.form_submit_button("Save timing"):
-                state["subtitle_overrides"] = overrides
-                core.save(folder, state)
+    with st.expander("Subtitle timing (seconds relative to each line)"), st.form(key+"_timing"):
+        overrides = {}
+        for shot in ("a", "b"):
+            previous = state["subtitle_overrides"].get(shot, {})
+            imported = state["assets"].get("audio_"+shot)
+            default = 7.0
+            if imported and not state["dry_run"]:
+                try:
+                    default = core.duration(folder / imported["path"], "audio")
+                except (ValueError, RuntimeError, OSError):
+                    st.warning("Could not measure audio for shot " + shot)
+            use_actual = st.checkbox("Use full audio duration for " + shot, not previous, key=key+shot+"actual")
+            start = st.number_input("Start " + shot, min_value=0.0, value=float(previous.get("start", 0)))
+            end = st.number_input("End " + shot, min_value=0.0, value=float(previous.get("end", default)))
+            if not use_actual:
+                overrides[shot] = {"start": start, "end": end}
+        if st.form_submit_button("Save timing"):
+            state["subtitle_overrides"] = overrides
+            core.save(folder, state)
     st.subheader("Shot jobs")
     for shot in core.SHOTS:
         st.write(shot, state["jobs"].get(shot, {}).get("status", "pending"))

@@ -200,9 +200,9 @@ def render_shot(folder, state, key, force=False):
                                "assets": [state["assets"][role] for role in relevant],
                                "character": state["characters"][speaker], "v": 1})
         target = folder / "cache" / (key + "-" + cache_key + ".mp4")
-        if not force and target.exists() and job.get("status") == "complete" and job.get("key") == cache_key:
-            if digest(target) == job.get("sha256"):
-                return target, seconds
+        if (not force and target.exists() and job.get("status") == "complete"
+                and job.get("key") == cache_key and digest(target) == job.get("sha256")):
+            return target, seconds
         if not force and job.get("status") == "complete":
             job["attempts"] += 1
         job["status"] = "running"

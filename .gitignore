@@ -33,3 +33,6 @@ docs/created_files.json
 
 # Private mini-drama scripts, recordings, references and renders
 projects/mini_dramas/
+
+.venv-kinyarwanda/
+.venv-mbaza/
