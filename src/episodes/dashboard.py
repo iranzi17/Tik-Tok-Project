@@ -4,7 +4,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from src.episodes import core
+from src.episodes import core, production
 from src.episodes.native_tts import KinyaFlexTTS
 
 
@@ -79,10 +79,32 @@ def episode(folder):
         st.json(state["shots"])
         st.caption("Import cleared face references for each character. Identity and wardrobe consistency "
                    "must be checked by a human; no live character generator is configured.")
+    with st.expander("Reusable digital actors"):
+        actor = st.selectbox("Library character", ["A", "B"], key=key+"library_actor")
+        face = state["assets"].get("face_" + actor)
+        if face and (folder / face["path"]).is_file():
+            st.image(str(folder / face["path"]), width=180)
+        st.caption("Import a cleared fictional portrait below, then save it for future episodes.")
+        if st.button("Save current portrait to library", disabled=not face, key=key+"library_save"):
+            try:
+                production.save_actor(folder, state, actor)
+                st.success("Actor saved privately on this computer.")
+            except (ValueError, OSError, KeyError) as error:
+                st.error(str(error))
+        pointer = folder.parent / "character_library" / actor / "current.json"
+        if st.button("Use saved actor in this episode", disabled=not pointer.exists(), key=key+"library_use"):
+            try:
+                production.use_actor(folder, state, actor)
+                st.rerun()
+            except (ValueError, OSError, KeyError) as error:
+                st.error(str(error))
     with st.form(key + "_settings"):
         dry = st.checkbox("Dry run (silent technical placeholders; not for posting)", state["dry_run"])
         cap = st.number_input("Spending cap (USD)", min_value=0.0, value=float(state["spending_cap_usd"]))
+        reaction = st.number_input("Silent reaction length (seconds)", min_value=1.0, max_value=8.0,
+                                   value=float(state["shots"]["reaction"]["seconds"]))
         if st.form_submit_button("Save settings"):
+            state["shots"]["reaction"]["seconds"] = reaction
             state.update(dry_run=dry, spending_cap_usd=cap)
             core.save(folder, state)
     st.caption("Provider: local FFmpeg/imports • estimated and actual external spend: $0.00 • paid calls disabled")
@@ -123,7 +145,9 @@ def episode(folder):
         source = st.text_input("Source / creator / reference link", key=key+"source"+role)
         rights = st.text_input("Usage rights and license", key=key+"rights"+role)
         ai = st.checkbox("AI-generated or modified", key=key+"ai"+role)
-        clearance = st.checkbox("I have permission for this use", key=key+"clear"+role)
+        clearance_label = ("I have permission and reviewed footage against current dialogue and visual references"
+                           if role.startswith("video_") else "I have permission for this use")
+        clearance = st.checkbox(clearance_label, key=key+"clear"+role)
         if st.button("Save asset", disabled=file is None, key=key+"save"+role):
             try:
                 core.import_asset(folder, state, role, file.name, file.getvalue(), source, rights, ai, clearance)
@@ -132,6 +156,48 @@ def episode(folder):
                 st.error(str(error))
         for asset_role, asset in state["assets"].items():
             st.caption(asset_role + " • " + asset["rights"])
+    with st.expander("Pronunciation correction — native recording"):
+        correction_shot = st.selectbox("Dialogue to correct", ["a", "b"], key=key+"correct_shot")
+        line = next(line for line in state["dialogue"] if line["speaker"] == core.SHOTS[correction_shot][0])
+        st.write(line["rw"])
+        word = st.text_input("Word or phrase to correct", key=key+"correct_word")
+        notes = st.text_area("Tone, vowel length or performance notes", key=key+"correct_notes")
+        recorded = st.audio_input("Record the complete saved line", key=key+"correct_record"+correction_shot)
+        source = st.text_input("Authorized speaker / source", key=key+"correct_source")
+        rights = st.text_input("Recording usage rights", key=key+"correct_rights")
+        allowed = st.checkbox("I reviewed this full line and have permission to use it in this episode",
+                              key=key+"correct_permission")
+        training = st.checkbox("Speaker also permits retaining this example for future local training",
+                               key=key+"correct_training")
+        if st.button("Use corrected dialogue", disabled=not recorded or not allowed, key=key+"correct_save"):
+            try:
+                production.save_correction(folder, state, correction_shot, word, notes, recorded.getvalue(),
+                                           source, rights, training)
+                st.success("Corrected audio saved. Any old talking footage must be replaced.")
+            except (ValueError, RuntimeError, OSError, KeyError) as error:
+                st.error(str(error))
+        st.caption("Saving a training example does not retrain or change a speech model.")
+    with st.expander("Prepare real video shots — external provider handoff"):
+        shot = st.selectbox("Production shot", list(core.SHOTS), key=key+"production_shot")
+        st.caption("Files stay local. Upload externally only after checking rights, privacy and provider cost.")
+        try:
+            request, package = production.shot_package(folder, state, shot)
+            st.write(f"Duration: {request['duration_seconds']:.2f} seconds")
+            st.write(request["direction"])
+            st.code(request["request_id"])
+            st.download_button("Download shot input ZIP", package, shot+"-inputs.zip", key=key+"shot_zip")
+            result = st.file_uploader("Returned video", type=["mp4", "mov"], key=key+"shot_return"+shot)
+            request_id = st.text_input("Request ID used for generation", key=key+"shot_id"+shot)
+            source = st.text_input("Video generator / source", key=key+"shot_source"+shot)
+            rights = st.text_input("Commercial use rights", key=key+"shot_rights"+shot)
+            reviewed = st.checkbox("I reviewed identity, motion, rights and matching dialogue",
+                                   key=key+"shot_review"+shot)
+            if st.button("Import reviewed shot", disabled=not result or not reviewed, key=key+"shot_import"):
+                production.import_shot(folder, state, shot, request_id, result.name, result.getvalue(),
+                                       source, rights, reviewed)
+                st.success("Shot imported. Lip-sync remains a human quality check.")
+        except (ValueError, RuntimeError, OSError, KeyError) as error:
+            st.info(str(error))
     with st.expander("Subtitle timing (seconds relative to each line)"), st.form(key+"_timing"):
         overrides = {}
         for shot in ("a", "b"):

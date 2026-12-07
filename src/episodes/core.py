@@ -102,6 +102,35 @@ def create(root, title, brief=PILOT, evidence=None):
     return folder
 
 
+def dialogue_signature(state, shot):
+    speaker = SHOTS[shot][0]
+    line = next(line for line in state["dialogue"] if line["speaker"] == speaker)
+    return signature({"speaker": speaker, "rw": line["rw"], "emotion": line["emotion"],
+                      "character": state["characters"][speaker]})
+
+
+def validate_speech_asset(folder, state, shot):
+    audio = state["assets"].get("audio_" + shot)
+    if not audio or audio.get("dialogue_signature") != dialogue_signature(state, shot):
+        raise ValueError(f"Reimport audio_{shot} for the current dialogue and character")
+    if not audio.get("cleared") or digest(folder / audio["path"]) != audio["sha256"]:
+        raise ValueError(f"Audio {shot} changed; import and clear it again")
+    return audio
+
+
+def visual_signature(folder, state, shot):
+    speaker = SHOTS[shot][0]
+    refs = {}
+    for role in ('face_' + speaker, 'performance_' + speaker):
+        asset = state['assets'].get(role)
+        if asset:
+            if not asset.get('cleared') or digest(folder / asset['path']) != asset['sha256']:
+                raise ValueError(f'Visual reference {role} changed; import it again')
+            refs[role] = asset['sha256']
+    return signature({'character': state['characters'][speaker], 'refs': refs,
+                      'brief': state['brief'], 'shot': state['shots'][shot]})
+
+
 def import_asset(folder, state, key, name, data, source, rights, ai, cleared):
     if key not in {"audio_a", "audio_b", "video_a", "video_b", "video_reaction",
                    "face_A", "face_B", "performance_A", "performance_B"}:
@@ -121,8 +150,17 @@ def import_asset(folder, state, key, name, data, source, rights, ai, cleared):
         kind = "audio" if key.startswith("audio_") else "video"
         if not any(stream["codec_type"] == kind for stream in probe(path)["streams"]):
             raise ValueError(f"Missing {kind} stream")
-    state["assets"][key] = {"path": str(path.relative_to(folder)), "sha256": checksum,
-                            "source": source, "rights": rights, "ai": bool(ai), "cleared": True}
+    record = {"path": str(path.relative_to(folder)), "sha256": checksum,
+              "source": source, "rights": rights, "ai": bool(ai), "cleared": True}
+    if key in {"audio_a", "audio_b"}:
+        record["dialogue_signature"] = dialogue_signature(state, key[-1])
+    if key in {"video_a", "video_b"}:
+        audio = validate_speech_asset(folder, state, key[-1])
+        record["dialogue_signature"] = audio["dialogue_signature"]
+        record["audio_sha256"] = audio["sha256"]
+    if key.startswith("video_"):
+        record["visual_signature"] = visual_signature(folder, state, key.removeprefix("video_"))
+    state["assets"][key] = record
     save(folder, state)
 
 
@@ -192,6 +230,16 @@ def render_shot(folder, state, key, force=False):
             asset = state["assets"][role]
             if not asset["cleared"] or digest(folder / asset["path"]) != asset["sha256"]:
                 raise ValueError(f"Asset {role} changed; import and clear it again")
+        if not dry and key != "reaction":
+            audio = validate_speech_asset(folder, state, key)
+            video = state["assets"]["video_" + key]
+            if (video.get("audio_sha256") != audio["sha256"]
+                    or video.get("dialogue_signature") != audio["dialogue_signature"]):
+                raise ValueError(f"Reimport video_{key} synchronized to the current audio")
+        if not dry:
+            video = state['assets']['video_' + key]
+            if video.get('visual_signature') != visual_signature(folder, state, key):
+                raise ValueError(f'Reimport video_{key} for the current visual references and shot')
         seconds = default if dry else (float(state["shots"][key]["seconds"]) if key == "reaction"
                                       else duration(audio_path(folder, state, key), "audio"))
         if not 0 < seconds <= 20:
